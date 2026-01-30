@@ -1,0 +1,76 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('https://www.swifttranslator.com/');
+});
+
+test('Neg_Fun_0001 – Joined typo input', async ({ page }) => {
+  await page.locator('#input').fill('mamage dharayanaaavaa');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  // Expect it NOT to be the clean expected output to demonstrate failure
+  expect(output.trim()).not.toBe('මම ගෙදර යනවා');
+});
+
+test('Neg_Fun_0002 – Extra characters', async ({ page }) => {
+  await page.locator('#input').fill('mata eeka karanna baeeee');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('බෑ');
+});
+
+test('Neg_Fun_0003 – Stretched slang', async ({ page }) => {
+  await page.locator('#input').fill('adooo machan supiriiii');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('අඩෝ');
+});
+
+test('Neg_Fun_0004 – English distortion', async ({ page }) => {
+  await page.locator('#input').fill('Zoommmm meetinggg ekaa');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).not.toBe('Zoom meeting එක');
+});
+
+test('Neg_Fun_0005 – Punctuation overflow', async ({ page }) => {
+  await page.locator('#input').fill('oyaa???? enavadha???');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('ඔයා');
+});
+
+test('Neg_Fun_0006 – Currency dots', async ({ page }) => {
+  await page.locator('#input').fill('Rs... 5000 gevannaa');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('Rs.');
+});
+
+test('Neg_Fun_0007 – Huge spacing', async ({ page }) => {
+  await page.locator('#input').fill('mama     gedhara          yanavaa');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('මම');
+});
+
+test('Neg_Fun_0008 – No segmentation', async ({ page }) => {
+  await page.locator('#input').fill('apihetaennava');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).not.toBe('අපි හෙට එනවා');
+});
+
+test('Neg_Fun_0009 – Date typo', async ({ page }) => {
+  await page.locator('#input').fill('25/12/2025 meeting ekaaa');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('25/12/2025');
+});
+
+test('Neg_Fun_0010 – Informal stretched', async ({ page }) => {
+  await page.locator('#input').fill('appatasiriii mata beheth bonna amathakaaa');
+  await page.waitForTimeout(600);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('අප්පටසිරී');
+});

@@ -1,0 +1,174 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('https://www.swifttranslator.com/');
+});
+
+test('Pos_Fun_0001 – Convert greeting question', async ({ page }) => {
+  await page.locator('#input').fill('oyaata kohomadha?');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('ඔයාට කොහොමද?');
+});
+
+test('Pos_Fun_0002 – Simple daily sentence', async ({ page }) => {
+  await page.locator('#input').fill('mama gedhara yanavaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('මම ගෙදර යනවා.');
+});
+
+test('Pos_Fun_0003 – Polite request', async ({ page }) => {
+  await page.locator('#input').fill('karunaakaralaa mata podi udhavvak karanna puluvandha?');
+  await page.waitForTimeout(600);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('කරුනාකරලා මට පොඩි උදව්වක් කරන්න පුලුවන්ද?');
+});
+
+test('Pos_Fun_0004 – Imperative command', async ({ page }) => {
+  await page.locator('#input').fill('vahaama enna.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('වහාම එන්න.');
+});
+
+test('Pos_Fun_0005 – Negative sentence', async ({ page }) => {
+  await page.locator('#input').fill('mama ehema karanne naehae.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('මම එහෙම කරන්නේ නැහැ.');
+});
+
+test('Pos_Fun_0006 – Mixed English + Singlish', async ({ page }) => {
+  await page.locator('#input').fill('Zoom meeting eka heta thiyenavaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('Zoom meeting එක හෙට තියෙනවා.');
+});
+
+test('Pos_Fun_0007 – Past tense usage', async ({ page }) => {
+  await page.locator('#input').fill('mama iiyee gedhara giyaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('මම ඊයේ ගෙදර ගියා.');
+});
+
+test('Pos_Fun_0008 – Repeated emphasis', async ({ page }) => {
+  await page.locator('#input').fill('hari hari lassanayi.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('හරි හරි ලස්සනයි.');
+});
+
+test('Pos_Fun_0009 – Slang phrase', async ({ page }) => {
+  await page.locator('#input').fill('ela machan!');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('එල මචන්!');
+});
+
+test('Pos_Fun_0010 – Currency format', async ({ page }) => {
+  await page.locator('#input').fill('Rs. 5343 gevanna thiyenavaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('Rs. 5343 ගෙවන්න තියෙනවා.');
+});
+
+test('Pos_Fun_0011 – Time format', async ({ page }) => {
+  await page.locator('#input').fill('7.30 AM meeting ekak thiyenavaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('7.30 AM meeting එකක් තියෙනවා.');
+});
+
+test('Pos_Fun_0012 – Question form', async ({ page }) => {
+  await page.locator('#input').fill('oyaa enavadha?');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('ඔයා එනවද?');
+});
+
+test('Pos_Fun_0013 – Plural usage', async ({ page }) => {
+  await page.locator('#input').fill('api yamu.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('අපි යමු.');
+});
+
+test('Pos_Fun_0014 – Email mixed', async ({ page }) => {
+  await page.locator('#input').fill('Documents tika attach karalaa mata email ekak evanna.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('Documents ටික attach කරලා මට email එකක් එවන්න.');
+});
+
+test('Pos_Fun_0015 – Place names', async ({ page }) => {
+  await page.locator('#input').fill('api Kandy yamu.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('අපි Kandy යමු.');
+});
+
+test('Pos_Fun_0016 – Present tense action', async ({ page }) => {
+  await page.locator('#input').fill('mama dhaen vaeda karanavaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('මම දැන් වැඩ කරනවා.');
+});
+
+test('Pos_Fun_0017 – Future tense', async ({ page }) => {
+  await page.locator('#input').fill('api heta enavaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('අපි හෙට එනවා.');
+});
+
+test('Pos_Fun_0018 – Multi-word phrase', async ({ page }) => {
+  await page.locator('#input').fill('kaeema kanna yamu.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('කෑම කන්න යමු.');
+});
+
+test('Pos_Fun_0019 – Pronoun variation', async ({ page }) => {
+  await page.locator('#input').fill('eya gedhara giyaa.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('එයා ගෙදර ගියා.');
+});
+
+test('Pos_Fun_0020 – Spacing robustness', async ({ page }) => {
+  await page.locator('#input').fill('mata   bath   oonee.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('මට බත් ඕනේ.');
+});
+
+test('Pos_Fun_0021 – Line breaks', async ({ page }) => {
+  await page.locator('#input').fill('mama gedhara yanavaa.\noyaa enavadha?');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('මම ගෙදර යනවා.\nඔයා එනවද?');
+});
+
+test('Pos_Fun_0022 – Greeting', async ({ page }) => {
+  await page.locator('#input').fill('aayuboovan!');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output).toBe('ආයුබෝවන්!');
+});
+
+test('Pos_Fun_0023 – Command short', async ({ page }) => {
+  await page.locator('#input').fill('eeka dhenna.');
+  await page.waitForTimeout(500);
+  const output = await page.locator('#output').textContent();
+  expect(output.trim()).toBe('ඒක දෙන්න.');
+});
+
+test('Pos_Fun_0024 – Long paragraph', async ({ page }) => {
+  const input = 'dhitvaa suLi kuNaatuva samaGa aethi vuu gQQvathura saha naayayaeem heethuven maarga vinaashayata pathva aethi athara...';
+  await page.locator('#input').fill(input);
+  await page.waitForTimeout(1000);
+  const output = await page.locator('#output').textContent();
+  expect(output).toContain('දිට්වා සුළි කුණාටුව සමඟ ඇති වූ ගංවතුර');
+});
